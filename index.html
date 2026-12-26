@@ -1,118 +1,31 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的第一个 GitHub Pages 网站</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Microsoft YaHei", sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #1f2937;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .card {
-      background: white;
-      max-width: 640px;
-      width: 100%;
-      border-radius: 20px;
-      padding: 48px 32px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #eef2ff;
-      color: #4338ca;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: 32px;
-      margin-bottom: 16px;
-    }
-
-    p {
-      line-height: 1.8;
-      color: #4b5563;
-      margin-bottom: 24px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    a {
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: transform 0.2s ease;
-    }
-
-    a:hover {
-      transform: translateY(-2px);
-    }
-
-    .primary {
-      background: #4f46e5;
-      color: white;
-    }
-
-    .secondary {
-      background: #f3f4f6;
-      color: #111827;
-    }
-
-    footer {
-      margin-top: 32px;
-      font-size: 13px;
-      color: #9ca3af;
-    }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <div class="badge">GitHub Pages Demo</div>
-    <h1>你好，这是我的静态网站</h1>
-    <p>
-      这个页面由单个 HTML 文件构成，不需要后端服务器。
-      你可以把它部署到 GitHub Pages，然后通过网址直接访问。
-    </p>
-
-    <div class="buttons">
-      <a class="primary" href="https://github.com" target="_blank">前往 GitHub</a>
-      <a class="secondary" href="#about">了解更多</a>
-    </div>
-
-    <section id="about" style="margin-top: 36px; text-align: left;">
-      <h2 style="font-size: 20px; margin-bottom: 12px;">关于这个页面</h2>
-      <p style="margin-bottom: 0;">
-        你可以修改标题、文字、颜色和链接。修改后重新提交到 GitHub，
-        GitHub Pages 通常会在几十秒到几分钟内自动更新。
-      </p>
-    </section>
-
-    <footer>© 2026 My First Static Website</footer>
-  </main>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}</style>
+<main><header><b>DI41006 · Advanced Big Data Analysis</b><h1>高级大数据分析</h1><p>期末复习笔记｜从原始数据出发，定义要回答的问题，再决定如何存储、计算和查询结果。</p><nav aria-label="笔记目录"><a href="#scope">考试范围</a><a href="#big">大数据分析</a><a href="#cycle">分析周期</a><a href="#lambda">Lambda 架构</a></nav></header>
+<section id="scope"><small>课件 0 · Introduction to the Module，第 3–8 页</small><h2>课程与考试范围</h2><p>课程围绕两个问题展开：数据大到单机装不下时怎样存储？面对格式各异、持续到达的数据，怎样提取可用的规律？</p><p>导论列出的考核为数据库作业 25%、大数据处理作业 25%、线上考试 50%。考试覆盖讲座、实验和拓展阅读。这组笔记对应第 5 周的基础概念。复习后续周次时，可按下表回查材料。</p>
+<ul><li><b>第 6–7 周：</b>分布式文件系统、NoSQL 与 DynamoDB；数据仓库、Hive 与 Redshift。</li><li><b>第 8–9 周：</b>Hadoop、MapReduce、Spark 与 Scala 编程。</li><li><b>第 10–12 周：</b>频繁模式挖掘、分类、聚类，以及隐私、伦理与差分隐私。</li></ul></section>
+<section id="big"><small>课件 1 · Big Data and Big Data Analysis，第 3–46 页</small><h2>什么问题需要大数据分析？</h2>
+<h3>预测、解释与分析任务（第 3–14 页）</h3><p>Farecast 用历史票价预测“现在买还是等一等”。训练数据从 41 天的 1.2 万条观测扩展到近 2000 亿条价格记录。预测涨跌可以帮助购票，即使模型并不知道航空公司如何定价。类似地，搜索词能提示流感热点，搜索量与病例数的相关性本身无法解释传播原因。</p>
+<p>课件用<b>解释数据如何产生</b>与<b>预测下一条观测</b>区分两种研究目标。统计学和机器学习都可以用于预测。机器学习关注从数据学习规律，数据挖掘关注发现模式，数据科学还涵盖采集、清洗、转换、存储、解释与伦理。</p>
+<ul><li><b>关联规则：</b>发现哪些商品经常同单购买。</li><li><b>聚类：</b>根据购买行为给顾客分组，事先没有组别标签。</li><li><b>分类：</b>用已有标签学习判断新邮件是否为垃圾邮件。</li><li><b>异常检测：</b>找出偏离正常行为的交易，供进一步核查。</li></ul>
+<h3>用 3V 判断瓶颈（第 15–24、38、44 页）</h3><p><b>Volume</b> 看累计要存多少，<b>Velocity</b> 看数据到达和要求处理的速度，<b>Variety</b> 看格式差异。电商平台的几年订单、每秒点击流、商品图片分别体现这三点。扩展定义还关注 <b>Value</b>（能提取什么价值）与 <b>Veracity</b>（噪声和可信度）。</p>
+<p>“大”取决于现有工具能否在可接受的时间内处理。存储降价、普通处理器性能提升使大规模分析可行，但容量增长快于磁盘读取速度。以 200 MB/s 顺序读完 4 TB 约需 5.6 小时；横向扩展（horizontal scaling）把数据分散到多台机器并行读取和处理。</p>
+<p>关系表有固定字段，属于结构化数据；JSON、XML 有可解析的层次，属于半结构化数据；格式不一致、经整理可解析的日志属于准结构化数据；图像、视频和自由文本属于非结构化数据。部分 NoSQL 模型允许同类对象具有不同属性；MapReduce 可把计算分发到多个节点。</p>
+<h3>为什么保留事件？（第 25–43、46 页）</h3><p>好友数量只支持查询总数，好友名单还能回答“都有谁”，带时间戳的添加与删除事件还能重建过去的名单。这体现了 <b>Rawness</b>（保留原始事实）、<b>Immutability</b>（追加新事件）、<b>Perpetuity</b>（历史事实保留其时间语境）。Jane 搬家时追加新地址和日期，便能分别查询她当时和现在的住址。</p>
+<p>全量交易更有机会保留罕见异常；有噪声的大规模数据也可能支持有效预测。数据质量仍取决于任务，增加记录无法自动纠正系统偏差。购物记录还能复用于推荐：共同购买提示关联，因果解释需要额外证据。人仍需定义问题、判断数据是否合适并解释结果。</p>
+<details><summary>自测：客户分群与客户流失预测分别需要什么数据？</summary><p>分群可以只用客户行为特征，按相似度聚类。若要预测“是否流失”，可用历史客户的行为及后来是否流失的标签训练分类器。</p></details></section>
+<section id="cycle"><small>课件 2 · Data Analysis Cycle，第 5–13 页</small><h2>怎样把数据变成决策？</h2>
+<h3>DIKW 的四级变化</h3><p>一次购买记录是<b>数据（Data）</b>；汇总成各商品销量与同购次数，得到<b>信息（Information）</b>；解释哪些商品常被同一顾客一起购买，形成<b>知识（Knowledge）</b>；在合适的购买场景使用该规律进行推荐，体现<b>智慧（Wisdom）</b>。</p>
+<h3>用同一个推荐项目记住 CRISP-DM</h3><ol><li><b>Business Understanding · 业务理解：</b>确定推荐要改善什么，例如提高加购率，并约定成功标准。</li><li><b>Data Understanding · 数据理解：</b>检查订单是否有订单号和商品明细，判断能否识别同购。</li><li><b>Data Preparation · 数据准备：</b>合并明细、处理缺失和重复，按订单整理购物篮。</li><li><b>Modeling · 建模：</b>从购物篮提取频繁组合，生成候选推荐规则。</li><li><b>Evaluation · 评估：</b>按最初的业务目标判断推荐是否有用；规则常见也可能缺少商业价值。</li><li><b>Deployment · 部署：</b>把规则接入购物车推荐位，观察实际表现。</li></ol>
+<p>CRISP-DM 与工具无关，阶段可以回退。如果订单只有总金额，连哪些商品一起购买都无法判断，应回到数据理解，寻找订单明细或调整问题。</p>
+<p><b>系统分层：</b>应用、日志和传感器提供数据 → RDBMS、NoSQL 或 HDFS 存储 → Spark、MapReduce 等处理 → MLlib、TensorFlow 等学习模式 → 应用把结果交给用户。这个分层回答“系统由哪些组件组成”；CRISP-DM 回答“项目怎样推进”。</p>
+<details><summary>自测：发现订单号缺失，与决定如何处理缺失，各在哪一阶段？</summary><p>检查缺失程度及其对同购分析的影响属于数据理解。执行过滤、补全或关联其他数据源属于数据准备。若缺失使目标无法达成，还要重新讨论业务范围。</p></details></section>
+<section id="lambda"><small>课件 3 · Lambda Architecture，第 3–19 页</small><h2>怎样同时查询历史与刚到的数据？</h2>
+<p>每条访问事件记录用户、页面和时间。查询某页面一周的访问量时，每次扫描全部原始事件都能算出答案，但读请求的成本随历史增长。Lambda 把高成本计算提前，再单独处理上次批计算后到达的数据。</p>
+<dl><dt>Batch layer · 批处理层</dt><dd>保存持续增长的不可变主数据集，用 Hadoop 或 Spark 周期性重算批视图。例如按页面和日期预先统计访问次数。保留原始事件后，修正程序即可重算历史结果。</dd>
+<dt>Serving layer · 服务层</dt><dd>保存可查询的批视图，支持批量更新和按键随机读取。用户查询只需读取相关页面和日期的条目。课件中的该层无需支持逐事件随机写入。</dd>
+<dt>Speed layer · 速度层</dt><dd>对批视图尚未覆盖的事件增量更新实时视图，需要低延迟随机读写。课件列出 Flink、Storm 等流处理工具。批视图追上后，丢弃已被覆盖的实时结果。</dd></dl>
+<h3>手算一次视图合并</h3><p>同一页面在查询区间内，批视图已计入 120 次访问，实时层又记录 7 次，且两段事件互不重复，答案为 127。若下一批纳入其中 5 次，则应使用新的 125 加剩余的 2；仍加 7 就会重复计数。</p>
+<details><summary>自测：若题目问“一周有多少不同用户访问过”，每天的独立访客数还能相加吗？</summary><p>周一是 A、B，周二是 B、C。每天各有 2 人，一周共有 3 人。精确答案需要在整个查询区间合并用户集合、去重再计数；同理，跨批视图和实时视图也要去重。设计预计算视图时先确定查询要数的是事件还是人。</p></details>
+<details><summary>自测：只有批处理层和服务层时，读取很快，为什么结果仍会过时？</summary><p>服务层可以很快返回上一次批视图，但生成新批视图耗时。速度层补上的是数据新鲜度。系统设计还需权衡容错、可扩展性、临时查询、维护和调试成本；三层中实时更新逻辑通常最复杂。</p></details></section></main></html>
