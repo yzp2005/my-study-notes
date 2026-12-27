@@ -2,14 +2,23 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}span[lang]{color:#475f59;font-weight:400;font-size:.87em}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #d6ded8;vertical-align:top}th{width:32%}p{margin:8px 0}h2{color:#155d53}dt{margin-top:14px}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-weight:650} @media(max-width:520px){td,th{padding:6px}main{padding-top:24px}}
-section p + p,
-li + li,
-dl > :not(:first-child):is(dt),
-dd + dd {
-  margin-block-start: 1lh;
+section :is(p, li, dt, dd, ul, ol, dl, figure, h3, h4) {
+  margin-block: 0;
 }
-th, td {
-  padding-block: .5lh;
+section h3, section h4 {
+  margin-bottom: .2rem;
+}
+section {
+  --point-gap: calc(17px * 1.85);
+}
+section > :not(h2) + h3,
+section > ol + figure,
+section > p + h4,
+section dt:not(:first-child) {
+  padding-block-start: var(--point-gap);
+}
+td, th {
+  padding-block: .25em;
 }
 </style>
 
