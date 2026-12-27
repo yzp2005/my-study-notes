@@ -1,38 +1,78 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}</style>
-<main><header><b>DI41006 · 第 5 周期末复习笔记</b><h1>Big Data（大数据）</h1>
-<nav aria-label="章节"><a href="#big">大数据与分析方法</a><a href="#cycle">从数据到决策</a><a href="#lambda">大数据系统</a></nav></header>
-<section id="big"><small>第 5 周 · 课件 1</small><h2>大数据与分析方法</h2>
-<h3>为什么大数据难以存储和分析？</h3>
-<p>用三个维度看：<b>Volume（数据量）</b>大到单机难以容纳，<b>Variety（多样性）</b>意味着订单、文本和图像难以用统一的表表示，<b>Velocity（速度）</b>指新数据持续快速到达。这些条件会超出传统数据库的处理能力。分析还要考虑 Veracity（可信度）和 Value（价值）。</p>
-<h3>数据科学、数据挖掘和机器学习有什么关系？</h3>
-<p><b>Data Science（数据科学）</b>从定义问题开始，涵盖采集、清洗、转换、存储数据，以及发现和解释有用模式。Data Mining（数据挖掘）关注发现模式，课件以关系数据库中的结构化记录为例；Machine Learning（机器学习）关注让算法从数据中学习规律。</p>
-<p>Big Data Analysis（大数据分析）将这些方法用于大规模数据。数据科学还关注存储和伦理。课件用两个问题区分研究目标：Statistics（统计学）常问“什么模型能解释现有观测？”，预测任务则问“下一条观测可能是什么？”</p>
-<h3>怎样根据问题选择要找的模式？</h3>
-<p>问“哪些商品经常一起买”，用 Frequent-pattern Mining（频繁模式挖掘）找常见组合，再用 Association-rule Mining（关联规则挖掘）描述搭配关系。问“哪些顾客相似”，用 Clustering（聚类）形成群组。</p>
-<p>如果已有标签，要判断新邮件是否为垃圾邮件，用 Classification（分类）。如果目的是从大量交易里找出反常行为，用 Outlier Detection（异常检测）。</p>
-<h3>怎样判断数据的结构化程度？</h3>
-<p>Structured Data（结构化数据）有预定义字段和类型，例如关系表中的一行。Semi-structured Data（半结构化数据）自带可解析的标记或键值结构，例如 JSON（JavaScript 对象表示法）和 XML（可扩展标记语言）。</p>
-<p>Quasi-structured Data（准结构化数据）有可辨认但不稳定的格式，如需要整理才能解析的日志。Unstructured Data（非结构化数据）缺少统一字段，如自由文本、PDF（便携式文档格式）文件中的正文、图像和视频。</p>
-<h3>为什么要保存原始事件？</h3>
-<p>用一次地址变更记住三个属性。<b>Rawness（原始性）</b>意味着保留地址和变更时间等原始事实；<b>Immutability（不可变性）</b>意味着搬家时追加记录；<b>Perpetuity（永久性）</b>意味着旧地址仍能回答“当时住在哪里”。</p>
-<h3>有了更多数据，分析思路怎样变化？</h3>
-<p>条件允许时，可以分析全量记录，让抽样容易错过的罕见事件也进入视野。对于预测任务，可以容忍一定噪声，再用实际效果判断数据是否够用。发现“什么经常一起发生”可以支持预测，解释“为什么”还需要因果证据。原本用于结算的订单也可以复用于推荐。</p></section>
-<section id="cycle"><small>第 5 周 · 课件 2</small><h2>从数据到决策</h2>
-<h3>DIKW Pyramid（数据、信息、知识与智慧金字塔）怎样解释一次推荐？</h3>
-<p>一笔订单记录了现实中的一次购买，这是 <b>Data（数据）</b>。把订单清洗、整理成商品同购次数，就得到有意义的 <b>Information（信息）</b>。理解这些次数反映的购买习惯，形成可用于行动的 <b>Knowledge（知识）</b>；判断何时向顾客推荐搭配商品，体现 <b>Wisdom（智慧）</b>。</p>
-<h3>怎样用 CRISP-DM（跨行业数据挖掘标准流程）完成推荐项目？</h3>
-<p>先在 Business Understanding（业务理解）明确目标，例如提高加购率。在 Data Understanding（数据理解）检查订单是否含有可识别同购的明细，再在 Data Preparation（数据准备）合并记录、去重并整理购物篮。</p>
-<p>接着用 Modeling（建模）提取同购模式，在 Evaluation（评估）判断推荐是否满足最初的业务目标，再通过 Deployment（部署）把它接入购物车。若建模时发现数据有问题，可以返回准备阶段。</p>
-<details><summary>查看笔记中的 CRISP-DM 流程原图</summary><img src="crisp-dm.png" alt="CRISP-DM 六阶段循环图，箭头表示可以回到前面的阶段。" style="width:100%;height:auto;margin-top:1em"></details></section>
-<section id="lambda"><small>第 5 周 · 课件 3</small><h2>大数据系统怎样回答查询？</h2>
-<h3>一个大数据系统要做到什么？</h3>
-<p>它要根据一段时间里积累的数据回答问题，例如“这个页面本周被访问了多少次”。评价系统时，既要看答案多快能读到，也要看新事件多久能反映在答案里，这就是 <b>Low-latency Reads and Updates（低延迟读取与更新）</b>。课件尤其强调读取延迟。</p>
-<h3>数据增长、需求变化或发生故障时，怎样判断系统是否好用？</h3>
-<p>数据量增加时能增加资源分担负载，叫 Scalability（可伸缩性）；要统计独立访客时能容易地添加新分析，叫 Extensibility（可扩展性）。分析人员临时提出合理的新问题时，系统还应支持 Ad Hoc Queries（即席查询）。</p>
-<p>Robustness and Fault Tolerance（鲁棒性与容错性）同时考虑硬件故障和人为失误。日常运行需要较少维护，体现 Low Maintenance（低维护成本）；出错时能按模块定位原因，体现 Debuggability（可调试性）。</p>
-<h3>Lambda Architecture（Lambda 架构）的三层怎样配合？</h3>
-<p><b>Batch Layer（批处理层）</b>保存不断增长且不可变的 Master Dataset（主数据集），定期从中预先计算 Batch Views（批视图）。<b>Serving Layer（服务层）</b>通常用分布式数据库存储这些视图，支持按需随机读取。</p>
-<p>刚到的访问还没进入批视图，<b>Speed Layer（速度层）</b>就用这部分新数据生成 Real-time Views（实时视图）。查询组合历史结果与新结果；批视图追上后，就可以舍弃实时视图中已覆盖的部分。</p></section></main></html>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}span[lang]{color:#475f59;font-weight:400;font-size:.87em}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #d6ded8;vertical-align:top}th{width:32%}p{margin:8px 0}h2{color:#155d53}dt{margin-top:14px}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-weight:650} @media(max-width:520px){td,th{padding:6px}main{padding-top:24px}}</style>
+
+<main><header><h1>Big Data<span lang="zh-CN">（大数据）</span></h1><nav aria-label="Chapters"><a href="#big">Big Data（大数据）</a><a href="#cycle">Data Analysis Cycle（数据分析周期）</a><a href="#lambda">Lambda Architecture（Lambda 架构）</a></nav></header>
+<section id="big"><h2>Week 5 PPT 1</h2>
+<h3>Data: Large and potential</h3>
+<ul><li>not easy to store and analyse</li><li>unstructured</li><li>too large to store in 1 place</li><li>tradition db useless</li></ul>
+<h3>Data science（数据科学）</h3>
+<p>Data science<span lang="zh-CN">（数据科学）</span> encompasses a set of principles, problem definitions, algorithms and processes for extracting non-obvious and useful patterns from large data sets</p>
+<p>Has many similarities with machine learning<span lang="zh-CN">（机器学习）</span> and data mining<span lang="zh-CN">（数据挖掘）</span></p>
+<p>But it is broader than both!</p>
+<p>Data mining<span lang="zh-CN">（数据挖掘）</span> focuses on the analysis of structured data<span lang="zh-CN">（结构化数据）</span> (e.g. as it is found in relational databases<span lang="zh-CN">（关系数据库）</span>)</p>
+<p>Machine learning<span lang="zh-CN">（机器学习）</span> focuses on algorithms for extracting patterns from data</p>
+<p>relationship: Data science<span lang="zh-CN">（数据科学）</span> combines these with techniques for data capturing, cleaning, transforming and storing</p>
+<h3>Big data analyse<span lang="zh-CN">（大数据分析）</span> vs Data science<span lang="zh-CN">（数据科学）</span></h3>
+<p>Big Data Analysis<span lang="zh-CN">（大数据分析）</span> refers to the process of applying ML<span lang="zh-CN">（机器学习）</span> techniques to discovery of knowledge in big data<span lang="zh-CN">（大数据）</span> sets</p>
+<p>Data science<span lang="zh-CN">（数据科学）</span> encompasses other considerations (storage, ethics…)</p>
+<h3>Data Science<span lang="zh-CN">（数据科学）</span> vs Statistics<span lang="zh-CN">（统计学）</span></h3>
+<p>Statistics<span lang="zh-CN">（统计学）</span> aims to explain the data by discovering hidden data models</p>
+<p>Data Science<span lang="zh-CN">（数据科学）</span> aims to build models to predict new data</p>
+<h3>What Patterns Can We Extract From Data?</h3>
+<p>Patterns that appear frequently in transactions (frequent-pattern and association-rule mining<span lang="zh-CN">（频繁模式与关联规则挖掘）</span>)</p>
+<p>Clusters of similar objects (clustering<span lang="zh-CN">（聚类）</span>)</p>
+<p>Labels of objects (classification<span lang="zh-CN">（分类）</span>)</p>
+<p>Patterns that identify strange and abnormal events (outlier detection<span lang="zh-CN">（异常检测）</span>)</p>
+<h3>Big data<span lang="zh-CN">（大数据）</span></h3>
+<p>Like a normal data, only bigger (volume<span lang="zh-CN">（数据量）</span>)</p>
+<p>And more diverse - database records, XML<span lang="zh-CN">（可扩展标记语言）</span> documents, text documents, flat files<span lang="zh-CN">（平面文件）</span>, PDFs<span lang="zh-CN">（便携式文档格式）</span>… (variety<span lang="zh-CN">（多样性）</span>)</p>
+<p>And is generated at faster rates than before (velocity<span lang="zh-CN">（生成速度）</span>)</p>
+<p>...and maybe veracity<span lang="zh-CN">（可信度）</span> and value<span lang="zh-CN">（价值）</span></p>
+<h3>Properties of Big Data<span lang="zh-CN">（大数据）</span></h3>
+<p>Rawness<span lang="zh-CN">（原始性）</span>	Immutability<span lang="zh-CN">（不可变性）</span>	Perpetuity<span lang="zh-CN">（永久性）</span></p>
+<h3>Structured Extent</h3>
+<table><tbody><tr><th scope="row">Structured data<span lang="zh-CN">（结构化数据）</span></th><td>defined data types (e.g. rows in a relational database<span lang="zh-CN">（关系数据库）</span>)</td></tr><tr><th scope="row">Semi-structured data<span lang="zh-CN">（半结构化数据）</span></th><td>textual data files with a discernible pattern that enables parsing (e.g. JSON<span lang="zh-CN">（JavaScript 对象表示法）</span> and XML<span lang="zh-CN">（可扩展标记语言）</span>)</td></tr><tr><th scope="row">Quasi-structured data<span lang="zh-CN">（准结构化数据）</span></th><td>textual data with erratic data formats that can be formatted with effort</td></tr><tr><th scope="row">Unstructured data<span lang="zh-CN">（非结构化数据）</span></th><td>text documents, PDFS<span lang="zh-CN">（便携式文档格式）</span>, images and videos</td></tr></tbody></table>
+<h3>How is Big Data<span lang="zh-CN">（大数据）</span> Changing Our Way of Thinking</h3>
+<p>Analysing whole data sets instead of just samples</p>
+<p>Loosen up requirements for the exactitude of data</p>
+<p>Shift from data telling us why something is happening to what is happening</p>
+<p>Reuse of data</p>
+</section>
+<section id="cycle"><h2>Week 5 PPT 2</h2>
+<h3>DIKW Pyramid<span lang="zh-CN">（数据、信息、知识与智慧金字塔）</span></h3>
+<ol><li><b>Data<span lang="zh-CN">（数据）</span></b> is a collection of measurements or abstractions taken from the real world</li><li><b>Information<span lang="zh-CN">（信息）</span></b> is data that have been pre-processed and structured, so that it is meaningful to humans</li><li><b>Knowledge<span lang="zh-CN">（知识）</span></b> is information that has been interpreted and understood by humans, so that it can be acted on.</li><li><b>Wisdom<span lang="zh-CN">（智慧）</span></b> is acting on knowledge in an appropriate way</li></ol>
+<figure><figcaption>CRISP-DM（跨行业数据挖掘标准流程）</figcaption><img src="crisp-dm.png" alt="CRISP-DM process"></figure>
+<p>Business Understanding（业务理解） → Data Understanding（数据理解） → Data Preparation（数据准备） → Modeling（建模） → Evaluation（评估） → Deployment（部署）</p>
+</section>
+<section id="lambda"><h2>Week 5 PPT 3</h2>
+<h3>What is the Goal of a (Big) Data System<span lang="zh-CN">（大数据系统）</span></h3>
+<p>To answer questions based on the information obtained from the data that was accumulated over a period of time</p>
+<h3>Properities of a Big Data System<span lang="zh-CN">（大数据系统）</span></h3>
+<dl>
+<dt>Robustness and fault tolerance<span lang="zh-CN">（鲁棒性与容错性）</span></dt>
+<dd>Both hardware failure and human mistake have to be taken into account</dd>
+<dt>Low latency reads and updates<span lang="zh-CN">（低延迟读取与更新）</span></dt>
+<dd>Especially low latency reads</dd>
+<dt>Scalability<span lang="zh-CN">（可伸缩性）</span></dt>
+<dd>Ability of a system to automatically adapt to larger computing environments and larger data sets</dd>
+<dt>Extensibility<span lang="zh-CN">（可扩展性）</span></dt>
+<dd>It should be easy to add new types of analysis</dd>
+<dt>Ad hoc queries<span lang="zh-CN">（即席查询）</span></dt>
+<dd>System should not be able to answer only a predefined set of question</dd>
+<dd>Data analyst should be able to ask any question (within reason) that he wants about the data</dd>
+<dt>Low maintenance<span lang="zh-CN">（低维护成本）</span></dt>
+<dt>Debuggability<span lang="zh-CN">（可调试性）</span></dt>
+<dd>System should be modular, to make debugging easier</dd>
+</dl>
+<h3>Lambda Arc<span lang="zh-CN">（Lambda 架构）</span>: 3Layer:</h3>
+<h4>Batch Layer<span lang="zh-CN">（批处理层）</span></h4>
+<p>1. Stores all the immutable, constantly growing master data set<span lang="zh-CN">（主数据集）</span></p>
+<p>2. Continuously precomputes batch views<span lang="zh-CN">（批视图）</span> on that master dataset</p>
+<h4>Serving Layer<span lang="zh-CN">（服务层）</span></h4>
+<p>1. Stores the batch views<span lang="zh-CN">（批视图）</span> and allows random reads<span lang="zh-CN">（随机读取）</span> on them</p>
+<p>2. Usually done using distributed databases<span lang="zh-CN">（分布式数据库）</span></p>
+<h4>Speed Layer<span lang="zh-CN">（速度层）</span></h4>
+<p>Produces realtime views<span lang="zh-CN">（实时视图）</span> based on just the new data!</p>
+</section></main></html>
