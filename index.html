@@ -20,9 +20,10 @@ section dt:not(:first-child) {
 td, th {
   padding-block: .25em;
 }
+nav{display:grid;gap:14px}nav div{display:flex;flex-wrap:wrap;gap:4px 18px}nav strong{flex-basis:100%}
 </style>
 
-<main><header><h1>Big Data<span lang="zh-CN">（大数据）</span></h1><nav aria-label="Chapters"><a href="#big">Big Data（大数据）</a><a href="#cycle">Data Analysis Cycle（数据分析周期）</a><a href="#lambda">Lambda Architecture（Lambda 架构）</a></nav></header>
+<main><header><h1>Big Data<span lang="zh-CN">（大数据）</span></h1><nav aria-label="Chapters"><div><strong>Week 5</strong><a href="#big">Big Data（大数据）</a><a href="#cycle">Data Analysis Cycle（数据分析周期）</a><a href="#lambda">Lambda Architecture（Lambda 架构）</a></div><div><strong>Week 6</strong><a href="#key-value">PPT 6 · Key-Value Databases（键值数据库）</a><a href="#dynamodb">PPT 7 · Amazon DynamoDB（亚马逊托管键值数据库）</a><a href="#hdfs">PPT 9 · Distributed File Systems and Hadoop HDFS（分布式文件系统与 Hadoop 分布式文件系统）</a><a href="#cassandra">PPT 11 · Apache Cassandra（分布式宽列数据库）</a></div></nav></header>
 <section id="big"><h2>Week 5 PPT 1</h2>
 <h3>Data: Large and potential</h3>
 <ul><li>not easy to store and analyse</li><li>unstructured</li><li>too large to store in 1 place</li><li>tradition db useless</li></ul>
@@ -96,4 +97,63 @@ td, th {
 <p>2. Usually done using distributed databases<span lang="zh-CN">（分布式数据库）</span></p>
 <h4>Speed Layer<span lang="zh-CN">（速度层）</span></h4>
 <p>Produces realtime views<span lang="zh-CN">（实时视图）</span> based on just the new data!</p>
-</section></main></html>
+</section><section id="key-value"><h2>Week 6 · PPT 6 · Key-Value Databases<span lang="zh-CN">（键值数据库）</span></h2>
+<h3>What does a key identify?</h3>
+<p>A Key-Value Store<span lang="zh-CN">（键值存储）</span>is a persistent map. Each record has a unique key and an associated value. The value can contain nested attributes: one user record may include an address while another contains only a name. Missing fields require no stored NULL placeholders.</p>
+<h3>Which operations are fast?</h3>
+<p>Get retrieves a value by key, put inserts or replaces it, and delete removes it. A compact Primary Index<span lang="zh-CN">（主索引）</span>makes these operations useful for shopping carts, game profiles and other applications requiring fast access to one known record.</p>
+<h3>What if the question changes?</h3>
+<p>A user ID locates one customer directly. Finding everyone named Smith may require a Scan<span lang="zh-CN">（扫描）</span>unless a Secondary Index<span lang="zh-CN">（二级索引）</span>exists on surname. An extra index costs storage and must track changes. Joins<span lang="zh-CN">（连接）</span>and complex cross-table searches are poor fits for a basic key-value interface.</p>
+<h3>How does the system locate a record across many machines?</h3>
+<p>A Hash Function<span lang="zh-CN">（哈希函数）</span>maps the key to a Partition<span lang="zh-CN">（分区）</span>assigned to a storage node. The system can route a key lookup to the owning partition. Distributing partitions across nodes lets storage capacity grow with the cluster.</p>
+<h3>Why does replication create a consistency question?</h3>
+<p>Replication<span lang="zh-CN">（复制）</span>keeps copies on different nodes so a failure need not make the data unavailable. A nearby copy can also serve reads. Immediately after an update, copies may disagree: Eventual Consistency<span lang="zh-CN">（最终一致性）</span>allows a temporarily stale read while replicas converge. Strong Consistency<span lang="zh-CN">（强一致性）</span>requires a successful read to reflect the latest completed write.</p>
+</section>
+<section id="dynamodb"><h2>Week 6 · PPT 7 · Amazon DynamoDB<span lang="zh-CN">（亚马逊托管键值数据库）</span></h2>
+<h3>What must be defined when creating a table?</h3>
+<p>A Table<span lang="zh-CN">（表）</span>contains Items<span lang="zh-CN">（数据项）</span>made of Attributes<span lang="zh-CN">（属性）</span>. Define the primary key and its attribute types at creation. Each item must supply its key, while other attributes can vary or be nested. For example, two people can share a table even if only one has a phone number.</p>
+<h3>What distinguishes a partition key from a sort key?</h3>
+<p>With a simple primary key, the Partition Key<span lang="zh-CN">（分区键）</span>alone must be unique. With a Composite Primary Key<span lang="zh-CN">（复合主键）</span>, the pair of partition key and Sort Key<span lang="zh-CN">（排序键）</span>must be unique. Using Artist and SongTitle lets one artist have many songs, ordered by title within that artist’s group.</p>
+<h3>How do GetItem, Query and Scan differ?</h3>
+<p>GetItem<span lang="zh-CN">（单项读取）</span>uses the complete primary key to retrieve one item. Query<span lang="zh-CN">（键查询）</span>selects a partition-key value and may restrict the sort key, for example to titles beginning with A. Scan<span lang="zh-CN">（扫描）</span>examines items before filtering; a filter on Genre alone does not make it a key lookup.</p>
+<h3>When should a secondary index be used?</h3>
+<p>If the table key is PersonID but readers often search by LastName, a Global Secondary Index<span lang="zh-CN">（全局二级索引，GSI）</span>can use LastName as its partition key. A Local Secondary Index<span lang="zh-CN">（局部二级索引，LSI）</span>keeps the table’s partition key and supplies a different sort key. DynamoDB maintains both types automatically, at additional storage and write cost.</p>
+<h3>How do the lecture operations fit together?</h3>
+<p>Use the AWS Management Console<span lang="zh-CN">（管理控制台）</span>, AWS CLI<span lang="zh-CN">（命令行界面）</span>or AWS SDK<span lang="zh-CN">（软件开发工具包）</span>. In the CLI, create-table declares the key schema, put-item stores an item, get-item or query retrieves data, and update-item or delete-item changes it. Use update-table to add a GSI to an existing table.</p>
+<p>PartiQL<span lang="zh-CN">（类 SQL 查询语言）</span>supports item operations such as SELECT and UPDATE. The lecture also describes importing bulk data from Amazon S3<span lang="zh-CN">（对象存储服务）</span>using supported JSON or CSV formats.</p>
+</section>
+<section id="hdfs"><h2>Week 6 · PPT 9 · Distributed File Systems and Hadoop HDFS<span lang="zh-CN">（分布式文件系统与 Hadoop 分布式文件系统）</span></h2>
+<h3>What does a distributed file system hide?</h3>
+<p>A Distributed File System<span lang="zh-CN">（分布式文件系统，DFS）</span>presents files through ordinary open, read, write and close operations while servers and storage devices reside on different machines. It tracks Metadata<span lang="zh-CN">（元数据）</span>such as names, permissions and block locations, as well as available storage.</p>
+<h3>How does a name lead to the bytes?</h3>
+<p>The mapping is file name → file ID → block list. Location Transparency<span lang="zh-CN">（位置透明性）</span>means the name hides the physical location. Location Independence<span lang="zh-CN">（位置独立性）</span>means moving the blocks does not change the name. A host:local-name exposes the host; mounting remote directories hides some details; HDFS offers one global namespace.</p>
+<h3>Why use Hadoop for large files?</h3>
+<p>Hadoop Distributed File System<span lang="zh-CN">（Hadoop 分布式文件系统，HDFS）</span>stores large files across commodity machines. MapReduce<span lang="zh-CN">（映射归约）</span>splits computation into tasks, while YARN<span lang="zh-CN">（资源管理与调度框架）</span>allocates cluster resources. HDFS favours Streaming Access<span lang="zh-CN">（流式访问）</span>: long sequential reads of large files.</p>
+<h3>Who stores the blocks and who knows where they are?</h3>
+<p>HDFS divides files into large Blocks<span lang="zh-CN">（数据块）</span>, typically 128 MB in the lecture. The NameNode<span lang="zh-CN">（名称节点）</span>manages the namespace and block locations. DataNodes<span lang="zh-CN">（数据节点）</span>store and transfer the actual bytes. Losing a sole active NameNode can interrupt access even when block copies survive.</p>
+<h3>What happens during a read or write?</h3>
+<p>Read: the client asks the NameNode for block locations, reads directly from a nearby DataNode, then continues with the next block. If a replica is unavailable, another copy can serve the read.</p>
+<p>Write: the client asks the NameNode to create the file and allocate targets. Data flows through a pipeline of DataNodes; acknowledgements travel back along the pipeline. The NameNode handles metadata, so file contents do not pass through it.</p>
+<h3>How do replication and erasure coding trade space for recovery work?</h3>
+<p>Rack-aware Replication<span lang="zh-CN">（机架感知复制）</span>places block copies on different machines and racks to survive failures and offer nearby reads. A replication factor of three means three total copies: 3 GB of raw storage per 1 GB of data, before metadata.</p>
+<p>Erasure Coding<span lang="zh-CN">（纠删码）</span>stores data cells and Parity Cells<span lang="zh-CN">（校验单元）</span>. With two data cells A and B, store P = A XOR B. If B is lost, recover it as A XOR P. Three cells protect two data cells against one loss; duplicating each data cell would use four. Recovery requires computation and reads from surviving nodes. Reed–Solomon Coding<span lang="zh-CN">（里德–所罗门编码）</span>extends this idea to multiple losses.</p>
+</section>
+<section id="cassandra"><h2>Week 6 · PPT 11 · Apache Cassandra<span lang="zh-CN">（分布式宽列数据库）</span></h2>
+<h3>What makes Cassandra different from HDFS?</h3>
+<p>Cassandra is a decentralised Wide-column Store<span lang="zh-CN">（宽列存储）</span>with no central NameNode. It combines ideas from Dynamo for distribution and replication with Bigtable’s column-family model. Nodes can be added to increase capacity, and replicas keep data accessible through failures.</p>
+<h3>How is data organised?</h3>
+<p>A Keyspace<span lang="zh-CN">（键空间）</span>contains tables and defines replication settings. A table contains rows identified by primary keys. A row can omit non-key columns. Individual values carry Timestamps<span lang="zh-CN">（时间戳）</span>; an optional Time to Live<span lang="zh-CN">（生存时间，TTL）</span>determines when a value expires.</p>
+<h3>How do the parentheses in PRIMARY KEY change the layout?</h3>
+<p>In PRIMARY KEY (ISBN, Author, Publisher), ISBN is the Partition Key<span lang="zh-CN">（分区键）</span>; Author and Publisher are Clustering Columns<span lang="zh-CN">（聚簇列）</span>that order rows within an ISBN partition. In PRIMARY KEY ((ISBN, Author), Publisher), the pair (ISBN, Author) selects the partition and Publisher orders rows inside it. The full key identifies one row in both designs.</p>
+<h3>Which queries does CQL support?</h3>
+<p>Cassandra Query Language<span lang="zh-CN">（Cassandra 查询语言，CQL）</span>uses familiar CREATE TABLE, INSERT and SELECT statements. Design the key around the query. If Title is outside the primary key, an index such as CREATE INDEX ON Books (Title) provides a lookup path for the lecture’s title search.</p>
+<p>Alongside numeric, text and timestamp types, CQL supports set<span lang="zh-CN">（集合）</span>, list<span lang="zh-CN">（列表）</span>and map<span lang="zh-CN">（映射）</span>. For example, set&lt;text&gt; stores distinct book categories. Other features include lightweight transactions<span lang="zh-CN">（轻量级事务）</span>, user-defined types<span lang="zh-CN">（用户定义类型）</span>and materialised views<span lang="zh-CN">（物化视图）</span>.</p>
+<h3>Where does a row go?</h3>
+<p>A Partitioner<span lang="zh-CN">（分区器）</span>hashes the partition key to a Token<span lang="zh-CN">（令牌）</span>on a logical ring. A Virtual Node<span lang="zh-CN">（虚拟节点，vnode）</span>owns a token range; one physical node can own several ranges. Physical nodes are grouped into racks, racks into data centres, and one or more data centres form a cluster.</p>
+<h3>How do nodes detect trouble and place replicas?</h3>
+<p>The Gossip Protocol<span lang="zh-CN">（流言协议）</span>exchanges node-state information. Each node estimates failure suspicion from missed communication. A Snitch<span lang="zh-CN">（拓扑感知组件）</span>supplies rack and data-centre information for placement and routing.</p>
+<p>The Replication Factor<span lang="zh-CN">（复制因子，RF）</span>sets the number of copies. SimpleStrategy<span lang="zh-CN">（简单复制策略）</span>places replicas on successive distinct nodes around the ring. NetworkTopologyStrategy<span lang="zh-CN">（网络拓扑策略）</span>sets replication per data centre and spreads copies across racks where possible.</p>
+<h3>What does tunable consistency control?</h3>
+<p>A Consistency Level<span lang="zh-CN">（一致性级别）</span>sets how many replicas must respond to a read or write. ONE, TWO and THREE request fixed counts; ALL requires every replica. LOCAL_QUORUM<span lang="zh-CN">（本地法定多数）</span>requires a majority in the local data centre. With three local replicas, a quorum is two: a quorum read and quorum write must overlap on at least one replica.</p>
+</section>
+</main></html>
