@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}span[lang]{color:#475f59;font-weight:400;font-size:.87em}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #d6ded8;vertical-align:top}th{width:32%}p{margin:8px 0}h2{color:#155d53}dt{margin-top:14px}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-weight:650} @media(max-width:520px){td,th{padding:6px}main{padding-top:24px}}</style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}span[lang]{color:#475f59;font-weight:400;font-size:.87em}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #d6ded8;vertical-align:top}th{width:32%}p{margin:8px 0}h2{color:#155d53}dt{margin-top:14px}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-weight:650} @media(max-width:520px){td,th{padding:6px}main{padding-top:24px}}
+section p + p,
+li + li,
+dl > :not(:first-child):is(dt),
+dd + dd {
+  margin-block-start: 1lh;
+}
+th, td {
+  padding-block: .5lh;
+}
+</style>
 
 <main><header><h1>Big Data<span lang="zh-CN">（大数据）</span></h1><nav aria-label="Chapters"><a href="#big">Big Data（大数据）</a><a href="#cycle">Data Analysis Cycle（数据分析周期）</a><a href="#lambda">Lambda Architecture（Lambda 架构）</a></nav></header>
 <section id="big"><h2>Week 5 PPT 1</h2>
@@ -31,7 +41,9 @@
 <p>And is generated at faster rates than before (velocity<span lang="zh-CN">（生成速度）</span>)</p>
 <p>...and maybe veracity<span lang="zh-CN">（可信度）</span> and value<span lang="zh-CN">（价值）</span></p>
 <h3>Properties of Big Data<span lang="zh-CN">（大数据）</span></h3>
-<p>Rawness<span lang="zh-CN">（原始性）</span>	Immutability<span lang="zh-CN">（不可变性）</span>	Perpetuity<span lang="zh-CN">（永久性）</span></p>
+<p>Rawness<span lang="zh-CN">（原始性）</span></p>
+<p>Immutability<span lang="zh-CN">（不可变性）</span></p>
+<p>Perpetuity<span lang="zh-CN">（永久性）</span></p>
 <h3>Structured Extent</h3>
 <table><tbody><tr><th scope="row">Structured data<span lang="zh-CN">（结构化数据）</span></th><td>defined data types (e.g. rows in a relational database<span lang="zh-CN">（关系数据库）</span>)</td></tr><tr><th scope="row">Semi-structured data<span lang="zh-CN">（半结构化数据）</span></th><td>textual data files with a discernible pattern that enables parsing (e.g. JSON<span lang="zh-CN">（JavaScript 对象表示法）</span> and XML<span lang="zh-CN">（可扩展标记语言）</span>)</td></tr><tr><th scope="row">Quasi-structured data<span lang="zh-CN">（准结构化数据）</span></th><td>textual data with erratic data formats that can be formatted with effort</td></tr><tr><th scope="row">Unstructured data<span lang="zh-CN">（非结构化数据）</span></th><td>text documents, PDFS<span lang="zh-CN">（便携式文档格式）</span>, images and videos</td></tr></tbody></table>
 <h3>How is Big Data<span lang="zh-CN">（大数据）</span> Changing Our Way of Thinking</h3>
