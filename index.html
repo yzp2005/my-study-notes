@@ -2,113 +2,47 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}</style>
-<main><header><b>DI41006 · Advanced Big Data Analysis</b><h1>高级大数据分析</h1><p>期末复习笔记 · 第 5 周基础概念</p><nav aria-label="笔记目录"><a href="#scope">考试范围</a><a href="#big">大数据分析</a><a href="#cycle">分析周期</a><a href="#lambda">Lambda 架构</a></nav></header>
+<main><header><b>DI41006 · Advanced Big Data Analysis</b><h1>高级大数据分析</h1><p>期末复习笔记 · 跟着一家网店的两个问题复习：购物车里该推荐什么？刚刚发生的访问，多久能查到？</p><nav aria-label="笔记目录"><a href="#scope">考试范围</a><a href="#big">大数据分析</a><a href="#cycle">分析周期</a><a href="#lambda">Lambda 架构</a></nav></header>
 
-<section id="scope"><small>课件 0 · Introduction to the Module，第 3–8 页</small><h2>课程与考试范围</h2>
-<ul>
-<li><b>考试</b> · Online Exam 占 50%，范围包括讲座、实验和拓展阅读。</li>
-<li><b>作业</b> · 数据库与大数据处理各占 25%。</li>
-<li><b>第 5 周</b> · 大数据特征、分析流程与 Lambda Architecture，见下文。</li>
-<li><b>第 6–7 周</b> · 分布式存储、NoSQL、DynamoDB；数据仓库、Hive、Redshift。</li>
-<li><b>第 8–9 周</b> · Hadoop、MapReduce、Spark；Scala 编程。</li>
-<li><b>第 10–12 周</b> · 频繁模式、分类、聚类；隐私、伦理与差分隐私。</li>
-</ul>
-</section>
-<section id="big"><small>课件 1 · Big Data and Big Data Analysis，第 3–46 页</small><h2>大数据分析</h2>
-<h3>预测与解释 · 第 3–14 页</h3>
-<ul>
-<li><b>Farecast</b> · 用历史票价预测涨跌，帮助旅客决定何时买票。</li>
-<li><b>Prediction / Explanation</b> · 预测下一次票价，与解释航空公司如何定价，是两个问题。</li>
-<li><b>Correlation / Causation</b> · 搜索量能提示流感热点；相关性本身无法解释传播原因。</li>
-<li><b>Data Science</b> · 从采集、清洗、存储到建模、解释与伦理，覆盖完整项目。</li>
-<li><b>Machine Learning / Data Mining</b> · 机器学习从样本学习规律；数据挖掘从数据中发现有用模式。</li>
-<li><b>Big Data Analysis</b> · 用机器学习等方法在大规模数据中发现知识。</li>
-</ul>
-<h3>四类任务 · 第 14 页</h3>
-<ul>
-<li><b>Association Rules</b> · 找出经常一起购买的商品。</li>
-<li><b>Clustering</b> · 按行为相似度给顾客分群，无需预设标签。</li>
-<li><b>Classification</b> · 用已标注邮件训练模型，识别垃圾邮件。</li>
-<li><b>Outlier Detection</b> · 筛出偏离正常行为的交易，供人工核查。</li>
-</ul>
-<h3>大数据的特征 · 第 15–24、38、44 页</h3>
-<ul>
-<li><b>Volume / Velocity / Variety</b> · 分别看数据总量、到达速度、格式多样性。</li>
-<li><b>Value / Veracity</b> · 分别看数据的用途与可信度。</li>
-<li><b>Horizontal Scaling</b> · 用多台机器并行读写和计算，分担单机负载。</li>
-<li><b>为什么并行读？</b> · 按 200 MB/s 读完 4 TB 约需 5.6 小时，单盘容量增长快于读取速度。</li>
-<li><b>为什么可行？</b> · 存储成本下降，普通处理器算力提升。</li>
-<li><b>Structured / Semi-structured</b> · 关系表有固定字段；JSON、XML 有可解析的结构。</li>
-<li><b>Quasi-structured / Unstructured</b> · 格式不一的日志需整理；图片、视频和自由文本缺少固定字段。</li>
-<li><b>NoSQL / MapReduce</b> · 部分 NoSQL 模型允许字段不同；MapReduce 将计算分发到多个节点。</li>
-</ul>
-<h3>保留原始事实 · 第 25–34 页</h3>
-<ul>
-<li><b>Rawness 原始性</b> · 保存加好友和删好友事件，就能还原任一时刻的好友名单。</li>
-<li><b>Immutability 不可变性</b> · Jane 搬家时追加带日期的新地址，保留旧记录。</li>
-<li><b>Perpetuity 历史事实的持续性</b> · 旧地址仍描述过去的居住事实；查现址要看最新记录。</li>
-</ul>
-<h3>数据量与数据价值 · 第 35–46 页</h3>
-<ul>
-<li><b>全量分析</b> · 保留全部交易，更有机会发现罕见异常。</li>
-<li><b>数据噪声</b> · 大量有噪声的译例也能帮助学习翻译，效果仍需验证。</li>
-<li><b>数据复用</b> · 订单最初用于结算，也能用于发现同购关系和生成推荐。</li>
-<li><b>数据适用性</b> · 只有订单总额，即使记录再多，也无法判断哪些商品同购。</li>
-<li><b>人的作用</b> · 人负责定义问题、解释结果和评估收益；项目也可能找不到有价值的模式。</li>
-</ul>
-<details><summary>自测：客户分群和流失预测各需要什么数据？</summary><p>分群用行为特征做聚类；预测是否流失，可用带历史流失标签的数据做分类。</p></details>
-</section>
-<section id="cycle"><small>课件 2 · Data Analysis Cycle，第 5–13 页</small><h2>数据分析周期</h2>
-<h3>DIKW · 从一次购买到一次推荐</h3>
-<ul>
-<li><b>Data 数据</b> · 采集一笔订单的商品明细。</li>
-<li><b>Information 信息</b> · 清洗、汇总订单，得到商品同购次数。</li>
-<li><b>Knowledge 知识</b> · 通过探索、可视化或建模，识别哪些商品常被一起购买。</li>
-<li><b>Wisdom 智慧</b> · 根据场景，在购物车中推荐合适的搭配商品。</li>
-</ul>
-<h3>CRISP-DM · 用购物车推荐记六个阶段</h3>
-<ul>
-<li><b>1 · Business Understanding</b> · 确定业务目标，例如提高加购率。</li>
-<li><b>2 · Data Understanding</b> · 检查订单号和商品明细是否齐全。</li>
-<li><b>3 · Data Preparation</b> · 合并、去重，按订单整理购物篮。</li>
-<li><b>4 · Modeling</b> · 挖掘频繁商品组合，生成推荐规则。</li>
-<li><b>5 · Evaluation</b> · 按业务目标判断规则是否值得采用。</li>
-<li><b>6 · Deployment</b> · 在购物车上线推荐，观察实际表现。</li>
-<li><b>迭代</b> · CRISP-DM 独立于具体工具。缺少商品明细时，可回到数据理解或调整目标。</li>
-</ul>
-<h3>应用系统分层</h3>
-<ul>
-<li><b>Data Sources → Storage</b> · 应用、日志和传感器产生数据，由 RDBMS、NoSQL 或 HDFS 存储。</li>
-<li><b>Processing → Machine Learning</b> · MapReduce、Spark 处理数据；MLlib、TensorFlow 等训练模型。</li>
-<li><b>End User Application</b> · 把分析结果交给用户，例如展示购物车推荐。</li>
-</ul>
-<details><summary>自测：发现订单号缺失和处理缺失各属哪个阶段？</summary><p>检查缺失情况属于 Data Understanding；执行过滤或补全属于 Data Preparation。</p></details>
-</section>
-<section id="lambda"><small>课件 3 · Lambda Architecture，第 3–19 页</small><h2>Lambda 架构</h2>
-<h3>三层如何回答同一个查询？</h3>
-<ul>
-<li><b>查询目标</b> · 每条访问记录含用户、页面、时间。逐条扫描能得到答案，但历史越长，查询越慢。</li>
-<li><b>Batch Layer 批处理层</b> · 保存不可变主数据，用 Hadoop 或 Spark 周期性重算批视图。</li>
-<li><b>Serving Layer 服务层</b> · 存储并索引批视图，支持批量更新和随机读，无需逐事件随机写。</li>
-<li><b>Speed Layer 速度层</b> · 用 Flink、Storm 等增量维护实时视图，支持随机读写。</li>
-<li><b>视图交接</b> · 查询合并批视图和实时视图；新批视图覆盖的实时记录即可丢弃。</li>
-</ul>
-<h3>从公式到算例</h3>
-<ul>
-<li><b>query = f(all data)</b> · 答案取决于全部相关事实；出错时可从原始事件重算。</li>
-<li><b>batch view = g(master data)</b> · 提前按页面和日期计数，让查询只读取所需条目。</li>
-<li><b>访问次数 Pageviews</b> · 批视图有 120 次，新事件有 7 次，合计 127 次。</li>
-<li><b>批视图追上后</b> · 新批次纳入其中 5 次，查询应算 125 + 2，避免重复。</li>
-</ul>
-<details><summary>自测：一周的独立访客数能把每天的数值直接相加吗？</summary><p>周一有 A、B，周二有 B、C，全周共 3 人。跨天或跨视图均须先合并用户集合、再计数。</p></details>
-<h3>七项系统设计要求 · 第 5–6 页</h3>
-<ul>
-<li><b>Robustness &amp; Fault Tolerance</b> · 考虑机器故障和人为误算；保留原始数据便于重算。</li>
-<li><b>Low Latency</b> · 分别关注查询响应时间，以及新事件多久可见。</li>
-<li><b>Scalability</b> · 数据增加时，加节点分担负载。</li>
-<li><b>Extensibility</b> · 新增分析功能，例如把访问次数扩展为独立访客统计。</li>
-<li><b>Ad Hoc Queries</b> · 支持未预设的问题，必要时回查主数据。</li>
-<li><b>Low Maintenance</b> · 控制日常运维所需的人力。</li>
-<li><b>Debuggability</b> · 分层定位错误，判断问题出在计算、存储还是实时更新。</li>
-</ul>
-<details><summary>自测：服务层读取很快，结果为什么仍可能过时？</summary><p>批视图只覆盖上次批计算的数据。速度层补上此后到达的事件。</p></details></section></main></html>
+<section id="scope"><small>课件 0 · Introduction to the Module，第 3–8 页</small>
+<h2>这组课件在整门课中处于什么位置？</h2>
+<p>第 5 周先建立分析大数据的思路：判断数据带来的困难，定义业务问题，再设计能及时给出答案的系统。后面的课程分别展开这些环节。</p>
+<details><summary>期末还要复习哪些材料？</summary><p>按导论，线上考试占 50%，覆盖讲座、实验和拓展阅读；数据库与大数据处理作业各占 25%。第 6–7 周讲分布式存储、NoSQL、DynamoDB、数据仓库、Hive 和 Redshift。第 8–9 周讲 Hadoop、MapReduce、Spark 与 Scala。第 10–12 周讲频繁模式、分类、聚类、隐私与差分隐私。</p></details></section>
+<section id="big"><small>课件 1 · Big Data and Big Data Analysis，第 3–46 页</small>
+<h2>从订单到规律：数据给我们出了什么题？</h2>
+<h3>一家网店的数据，什么时候算 Big Data？</h3>
+<p>判断标准是现有工具能否在要求的时间内存好、处理好这些数据。几年累积的订单体现 <b>Volume</b>，持续涌入的点击体现 <b>Velocity</b>，订单、日志和图片共存体现 <b>Variety</b>。分析前还要问：数据可信吗（Veracity）？结果有什么用途（Value）？</p>
+<h3>为什么要把数据分到多台机器？</h3>
+<p>磁盘装得下，未必读得快。按 200 MB/s 顺序读完 4 TB，约需 5.6 小时。<b>Horizontal Scaling</b> 把数据分给多台机器并行读取和计算；存储降价和普通处理器算力提升，使这种方式可行。MapReduce 就能把处理任务分发到多个节点。</p>
+<h3>订单、日志和图片能用同一种表表示吗？</h3>
+<p>订单行有固定字段，属于结构化数据（Structured Data）。JSON、XML 自带可解析的结构，属于半结构化数据。格式时常变化的日志需先整理，属于准结构化数据；图片、视频和自由文本则属于非结构化数据。部分 NoSQL 模型允许同类记录拥有不同字段。</p>
+<h3>如果今天只关心总销量，为什么还要保留订单明细？</h3>
+<p>总数回答“卖了多少”，明细还能回答“哪些商品常被一起买”。保留原始事实叫 <b>Rawness</b>。地址变更时追加带日期的新记录，体现 <b>Immutability</b>；旧记录仍能回答“当时住在哪里”，体现 <b>Perpetuity</b>。同理，保存添加和删除好友的事件，就能重建过去的好友名单。</p>
+<h3>拿到明细后，怎样选择分析方法？</h3>
+<p>先说清答案的形式。想找同购组合，用关联规则（Association Rules）；想按相似行为给顾客分群，用聚类（Clustering）。若已有“流失／留存”标签，要预测新客户属于哪类，就用分类（Classification）；若要从全量交易里挑出反常记录，则用异常检测（Outlier Detection）。</p>
+<h3>模型能预测，就能解释原因吗？</h3>
+<p>Farecast 学习历史票价，回答“现在买还是等”，即使它并不知道航空公司怎样定价。搜索词与流感热点也可能相关，但要解释传播原因还需额外证据。这是预测（Prediction）与解释（Explanation）、相关（Correlation）与因果（Causation）的区别。</p>
+<p>机器学习（Machine Learning）关注从样本学习规律，数据挖掘（Data Mining）关注发现有用模式。大数据分析把这类方法用于大规模数据；数据科学（Data Science）还涵盖采集、清洗、解释与伦理。大量带噪声的译例可能改善翻译效果，但再多订单总额也补不出同购明细。人仍要判断数据是否适用、结果是否有价值。</p></section>
+<section id="cycle"><small>课件 2 · Data Analysis Cycle，第 5–13 页</small>
+<h2>从规律到决策：购物车里该推荐什么？</h2>
+<h3>为什么统计出同购次数，还不算完成推荐？</h3>
+<p><b>DIKW</b> 描述的是从观测到行动的过程。一笔订单明细是 Data（数据）；汇总后的同购次数是 Information（信息）；解释哪些搭配体现稳定的购买习惯，形成 Knowledge（知识）；据此选择在合适的购物车里推荐商品，才体现 Wisdom（智慧）。</p>
+<h3>怎么用 CRISP-DM 把这个想法做成项目？</h3>
+<p><b>先判断能不能做。</b> 在 Business Understanding 定下目标，例如提高加购率。在 Data Understanding 检查订单号和商品明细是否足以识别同购。确认可行后，再在 Data Preparation 合并记录、去重并整理购物篮。</p>
+<p><b>再验证值不值得用。</b> Modeling 从购物篮中提取频繁组合，Evaluation 按加购目标评估候选规则，Deployment 将推荐接入购物车并观察效果。六个阶段可以回退：如果缺少明细，就回头补数据或调整问题。</p>
+<h3>这些步骤分别靠什么系统支撑？</h3>
+<p>CRISP-DM 描述项目怎样推进，系统分层描述数据怎样流动。应用和日志提供数据；RDBMS、NoSQL 或 HDFS 负责存储；Spark、MapReduce 整理和计算；MLlib 等机器学习库训练模型；最终由购物车应用展示推荐。</p>
+<details><summary>自测：发现订单号缺失，和处理缺失，是同一阶段吗？</summary><p>检查缺失比例及影响属于 Data Understanding。执行过滤、补全或合并属于 Data Preparation。</p></details></section>
+<section id="lambda"><small>课件 3 · Lambda Architecture，第 3–19 页</small>
+<h2>从离线分析到实时查询：刚才的访问算进去了吗？</h2>
+<h3>为什么不能等顾客查询时再扫描历史记录？</h3>
+<p>每次访问都有用户、页面和时间。逐条筛选就能得到某页一周的访问量，即 <code>query = f(all data)</code>。但历史越长，反复扫描越慢。可以提前按页面和日期算好批视图（Batch View），查询时只读相关日期的结果。</p>
+<h3>Lambda Architecture 的三层怎样接力？</h3>
+<p><b>Batch Layer（批处理层）</b>保存不可变的主数据集，用 Hadoop 或 Spark 重算历史视图。<b>Serving Layer（服务层）</b>给批视图建索引，支持批量更新和随机读。两层配合能快速回答历史查询，但新访问要等下一次批计算才会出现在结果里。</p>
+<p><b>Speed Layer（速度层）</b>用 Flink、Storm 等处理刚到的事件，通过随机读写维护实时视图。查询时合并两侧结果；批视图追上后，就丢弃实时视图中已被覆盖的部分。</p>
+<h3>怎么合并才不会重复计数？</h3>
+<p>以访问次数（Pageviews）为例：历史批视图有 120 次，新到 7 次，共 127 次。下一批吸收其中 5 次后，应读作 <b>125 + 2 = 127</b>。如果把旧的实时结果 7 再加一遍，就会多算 5 次。</p>
+<details><summary>自测：如果改问一周有多少独立访客，还能相加吗？</summary><p>周一来了 A、B，周二来了 B、C，两天共 3 人。准确统计独立访客（Unique Visitors）需要跨天、跨视图合并用户集合后去重。只有每天的人数，无法还原这个答案。</p></details>
+<h3>怎样评价这套架构是否适用？</h3>
+<p>先看读得多快、新数据多久可见（Low Latency），再看数据翻倍能否加节点（Scalability），以及新增独立访客统计需要改多少逻辑（Extensibility）。临时提出的新问题（Ad Hoc Queries）有时需要回查原始事件。</p>
+<p>还要考察运行成本：遇到硬件故障或人为误算，能否恢复和重算（Robustness &amp; Fault Tolerance）？平时维护需要多少人力（Low Maintenance）？某次计数异常，能否定位到出错的层（Debuggability）？</p></section></main></html>
