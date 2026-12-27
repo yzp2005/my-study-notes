@@ -2,47 +2,37 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DI41006 高级大数据分析 · 期末复习笔记</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#212c35;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:800px;margin:auto;padding:50px clamp(18px,5vw,44px) 80px}header{border-top:5px solid #16655a;padding-top:20px}small,header b{color:#16655a}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap}a{color:#125c52}section{border-top:1px solid #c9d1ca;margin-top:38px;padding-top:24px}h2,h3{line-height:1.4;margin:8px 0 12px}h3{margin-top:24px}li{margin:7px 0}ul,ol{padding-left:1.5em}details{background:#eaf1ec;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}dt{font-weight:bold}dd{margin:0 0 12px}code{white-space:normal}</style>
-<main><header><b>DI41006 · Advanced Big Data Analysis</b><h1>高级大数据分析</h1><p>期末复习笔记 · 跟着一家网店的两个问题复习：购物车里该推荐什么？刚刚发生的访问，多久能查到？</p><nav aria-label="笔记目录"><a href="#scope">考试范围</a><a href="#big">大数据分析</a><a href="#cycle">分析周期</a><a href="#lambda">Lambda 架构</a></nav></header>
-
-<section id="scope"><small>课件 0 · Introduction to the Module，第 3–8 页</small>
-<h2>这组课件在整门课中处于什么位置？</h2>
-<p>第 5 周先建立分析大数据的思路：判断数据带来的困难，定义业务问题，再设计能及时给出答案的系统。后面的课程分别展开这些环节。</p>
-<details><summary>期末还要复习哪些材料？</summary><p>按导论，线上考试占 50%，覆盖讲座、实验和拓展阅读；数据库与大数据处理作业各占 25%。第 6–7 周讲分布式存储、NoSQL、DynamoDB、数据仓库、Hive 和 Redshift。第 8–9 周讲 Hadoop、MapReduce、Spark 与 Scala。第 10–12 周讲频繁模式、分类、聚类、隐私与差分隐私。</p></details></section>
-<section id="big"><small>课件 1 · Big Data and Big Data Analysis，第 3–46 页</small>
-<h2>从订单到规律：数据给我们出了什么题？</h2>
-<h3>一家网店的数据，什么时候算 Big Data？</h3>
-<p>判断标准是现有工具能否在要求的时间内存好、处理好这些数据。几年累积的订单体现 <b>Volume</b>，持续涌入的点击体现 <b>Velocity</b>，订单、日志和图片共存体现 <b>Variety</b>。分析前还要问：数据可信吗（Veracity）？结果有什么用途（Value）？</p>
-<h3>为什么要把数据分到多台机器？</h3>
-<p>磁盘装得下，未必读得快。按 200 MB/s 顺序读完 4 TB，约需 5.6 小时。<b>Horizontal Scaling</b> 把数据分给多台机器并行读取和计算；存储降价和普通处理器算力提升，使这种方式可行。MapReduce 就能把处理任务分发到多个节点。</p>
-<h3>订单、日志和图片能用同一种表表示吗？</h3>
-<p>订单行有固定字段，属于结构化数据（Structured Data）。JSON、XML 自带可解析的结构，属于半结构化数据。格式时常变化的日志需先整理，属于准结构化数据；图片、视频和自由文本则属于非结构化数据。部分 NoSQL 模型允许同类记录拥有不同字段。</p>
-<h3>如果今天只关心总销量，为什么还要保留订单明细？</h3>
-<p>总数回答“卖了多少”，明细还能回答“哪些商品常被一起买”。保留原始事实叫 <b>Rawness</b>。地址变更时追加带日期的新记录，体现 <b>Immutability</b>；旧记录仍能回答“当时住在哪里”，体现 <b>Perpetuity</b>。同理，保存添加和删除好友的事件，就能重建过去的好友名单。</p>
-<h3>拿到明细后，怎样选择分析方法？</h3>
-<p>先说清答案的形式。想找同购组合，用关联规则（Association Rules）；想按相似行为给顾客分群，用聚类（Clustering）。若已有“流失／留存”标签，要预测新客户属于哪类，就用分类（Classification）；若要从全量交易里挑出反常记录，则用异常检测（Outlier Detection）。</p>
-<h3>模型能预测，就能解释原因吗？</h3>
-<p>Farecast 学习历史票价，回答“现在买还是等”，即使它并不知道航空公司怎样定价。搜索词与流感热点也可能相关，但要解释传播原因还需额外证据。这是预测（Prediction）与解释（Explanation）、相关（Correlation）与因果（Causation）的区别。</p>
-<p>机器学习（Machine Learning）关注从样本学习规律，数据挖掘（Data Mining）关注发现有用模式。大数据分析把这类方法用于大规模数据；数据科学（Data Science）还涵盖采集、清洗、解释与伦理。大量带噪声的译例可能改善翻译效果，但再多订单总额也补不出同购明细。人仍要判断数据是否适用、结果是否有价值。</p></section>
-<section id="cycle"><small>课件 2 · Data Analysis Cycle，第 5–13 页</small>
-<h2>从规律到决策：购物车里该推荐什么？</h2>
-<h3>为什么统计出同购次数，还不算完成推荐？</h3>
-<p><b>DIKW</b> 描述的是从观测到行动的过程。一笔订单明细是 Data（数据）；汇总后的同购次数是 Information（信息）；解释哪些搭配体现稳定的购买习惯，形成 Knowledge（知识）；据此选择在合适的购物车里推荐商品，才体现 Wisdom（智慧）。</p>
-<h3>怎么用 CRISP-DM 把这个想法做成项目？</h3>
-<p><b>先判断能不能做。</b> 在 Business Understanding 定下目标，例如提高加购率。在 Data Understanding 检查订单号和商品明细是否足以识别同购。确认可行后，再在 Data Preparation 合并记录、去重并整理购物篮。</p>
-<p><b>再验证值不值得用。</b> Modeling 从购物篮中提取频繁组合，Evaluation 按加购目标评估候选规则，Deployment 将推荐接入购物车并观察效果。六个阶段可以回退：如果缺少明细，就回头补数据或调整问题。</p>
-<h3>这些步骤分别靠什么系统支撑？</h3>
-<p>CRISP-DM 描述项目怎样推进，系统分层描述数据怎样流动。应用和日志提供数据；RDBMS、NoSQL 或 HDFS 负责存储；Spark、MapReduce 整理和计算；MLlib 等机器学习库训练模型；最终由购物车应用展示推荐。</p>
-<details><summary>自测：发现订单号缺失，和处理缺失，是同一阶段吗？</summary><p>检查缺失比例及影响属于 Data Understanding。执行过滤、补全或合并属于 Data Preparation。</p></details></section>
-<section id="lambda"><small>课件 3 · Lambda Architecture，第 3–19 页</small>
-<h2>从离线分析到实时查询：刚才的访问算进去了吗？</h2>
-<h3>为什么不能等顾客查询时再扫描历史记录？</h3>
-<p>每次访问都有用户、页面和时间。逐条筛选就能得到某页一周的访问量，即 <code>query = f(all data)</code>。但历史越长，反复扫描越慢。可以提前按页面和日期算好批视图（Batch View），查询时只读相关日期的结果。</p>
-<h3>Lambda Architecture 的三层怎样接力？</h3>
-<p><b>Batch Layer（批处理层）</b>保存不可变的主数据集，用 Hadoop 或 Spark 重算历史视图。<b>Serving Layer（服务层）</b>给批视图建索引，支持批量更新和随机读。两层配合能快速回答历史查询，但新访问要等下一次批计算才会出现在结果里。</p>
-<p><b>Speed Layer（速度层）</b>用 Flink、Storm 等处理刚到的事件，通过随机读写维护实时视图。查询时合并两侧结果；批视图追上后，就丢弃实时视图中已被覆盖的部分。</p>
-<h3>怎么合并才不会重复计数？</h3>
-<p>以访问次数（Pageviews）为例：历史批视图有 120 次，新到 7 次，共 127 次。下一批吸收其中 5 次后，应读作 <b>125 + 2 = 127</b>。如果把旧的实时结果 7 再加一遍，就会多算 5 次。</p>
-<details><summary>自测：如果改问一周有多少独立访客，还能相加吗？</summary><p>周一来了 A、B，周二来了 B、C，两天共 3 人。准确统计独立访客（Unique Visitors）需要跨天、跨视图合并用户集合后去重。只有每天的人数，无法还原这个答案。</p></details>
-<h3>怎样评价这套架构是否适用？</h3>
-<p>先看读得多快、新数据多久可见（Low Latency），再看数据翻倍能否加节点（Scalability），以及新增独立访客统计需要改多少逻辑（Extensibility）。临时提出的新问题（Ad Hoc Queries）有时需要回查原始事件。</p>
-<p>还要考察运行成本：遇到硬件故障或人为误算，能否恢复和重算（Robustness &amp; Fault Tolerance）？平时维护需要多少人力（Low Maintenance）？某次计数异常，能否定位到出错的层（Debuggability）？</p></section></main></html>
+<main><header><b>DI41006 · 第 5 周期末复习笔记</b><h1>Big Data（大数据）</h1>
+<nav aria-label="章节"><a href="#big">大数据与分析方法</a><a href="#cycle">从数据到决策</a><a href="#lambda">大数据系统</a></nav></header>
+<section id="big"><small>第 5 周 · 课件 1</small><h2>大数据与分析方法</h2>
+<h3>为什么大数据难以存储和分析？</h3>
+<p>用三个维度看：<b>Volume（数据量）</b>大到单机难以容纳，<b>Variety（多样性）</b>意味着订单、文本和图像难以用统一的表表示，<b>Velocity（速度）</b>指新数据持续快速到达。这些条件会超出传统数据库的处理能力。分析还要考虑 Veracity（可信度）和 Value（价值）。</p>
+<h3>数据科学、数据挖掘和机器学习有什么关系？</h3>
+<p><b>Data Science（数据科学）</b>从定义问题开始，涵盖采集、清洗、转换、存储数据，以及发现和解释有用模式。Data Mining（数据挖掘）关注发现模式，课件以关系数据库中的结构化记录为例；Machine Learning（机器学习）关注让算法从数据中学习规律。</p>
+<p>Big Data Analysis（大数据分析）将这些方法用于大规模数据。数据科学还关注存储和伦理。课件用两个问题区分研究目标：Statistics（统计学）常问“什么模型能解释现有观测？”，预测任务则问“下一条观测可能是什么？”</p>
+<h3>怎样根据问题选择要找的模式？</h3>
+<p>问“哪些商品经常一起买”，用 Frequent-pattern Mining（频繁模式挖掘）找常见组合，再用 Association-rule Mining（关联规则挖掘）描述搭配关系。问“哪些顾客相似”，用 Clustering（聚类）形成群组。</p>
+<p>如果已有标签，要判断新邮件是否为垃圾邮件，用 Classification（分类）。如果目的是从大量交易里找出反常行为，用 Outlier Detection（异常检测）。</p>
+<h3>怎样判断数据的结构化程度？</h3>
+<p>Structured Data（结构化数据）有预定义字段和类型，例如关系表中的一行。Semi-structured Data（半结构化数据）自带可解析的标记或键值结构，例如 JSON（JavaScript 对象表示法）和 XML（可扩展标记语言）。</p>
+<p>Quasi-structured Data（准结构化数据）有可辨认但不稳定的格式，如需要整理才能解析的日志。Unstructured Data（非结构化数据）缺少统一字段，如自由文本、PDF（便携式文档格式）文件中的正文、图像和视频。</p>
+<h3>为什么要保存原始事件？</h3>
+<p>用一次地址变更记住三个属性。<b>Rawness（原始性）</b>意味着保留地址和变更时间等原始事实；<b>Immutability（不可变性）</b>意味着搬家时追加记录；<b>Perpetuity（永久性）</b>意味着旧地址仍能回答“当时住在哪里”。</p>
+<h3>有了更多数据，分析思路怎样变化？</h3>
+<p>条件允许时，可以分析全量记录，让抽样容易错过的罕见事件也进入视野。对于预测任务，可以容忍一定噪声，再用实际效果判断数据是否够用。发现“什么经常一起发生”可以支持预测，解释“为什么”还需要因果证据。原本用于结算的订单也可以复用于推荐。</p></section>
+<section id="cycle"><small>第 5 周 · 课件 2</small><h2>从数据到决策</h2>
+<h3>DIKW Pyramid（数据、信息、知识与智慧金字塔）怎样解释一次推荐？</h3>
+<p>一笔订单记录了现实中的一次购买，这是 <b>Data（数据）</b>。把订单清洗、整理成商品同购次数，就得到有意义的 <b>Information（信息）</b>。理解这些次数反映的购买习惯，形成可用于行动的 <b>Knowledge（知识）</b>；判断何时向顾客推荐搭配商品，体现 <b>Wisdom（智慧）</b>。</p>
+<h3>怎样用 CRISP-DM（跨行业数据挖掘标准流程）完成推荐项目？</h3>
+<p>先在 Business Understanding（业务理解）明确目标，例如提高加购率。在 Data Understanding（数据理解）检查订单是否含有可识别同购的明细，再在 Data Preparation（数据准备）合并记录、去重并整理购物篮。</p>
+<p>接着用 Modeling（建模）提取同购模式，在 Evaluation（评估）判断推荐是否满足最初的业务目标，再通过 Deployment（部署）把它接入购物车。若建模时发现数据有问题，可以返回准备阶段。</p>
+<details><summary>查看笔记中的 CRISP-DM 流程原图</summary><img src="crisp-dm.png" alt="CRISP-DM 六阶段循环图，箭头表示可以回到前面的阶段。" style="width:100%;height:auto;margin-top:1em"></details></section>
+<section id="lambda"><small>第 5 周 · 课件 3</small><h2>大数据系统怎样回答查询？</h2>
+<h3>一个大数据系统要做到什么？</h3>
+<p>它要根据一段时间里积累的数据回答问题，例如“这个页面本周被访问了多少次”。评价系统时，既要看答案多快能读到，也要看新事件多久能反映在答案里，这就是 <b>Low-latency Reads and Updates（低延迟读取与更新）</b>。课件尤其强调读取延迟。</p>
+<h3>数据增长、需求变化或发生故障时，怎样判断系统是否好用？</h3>
+<p>数据量增加时能增加资源分担负载，叫 Scalability（可伸缩性）；要统计独立访客时能容易地添加新分析，叫 Extensibility（可扩展性）。分析人员临时提出合理的新问题时，系统还应支持 Ad Hoc Queries（即席查询）。</p>
+<p>Robustness and Fault Tolerance（鲁棒性与容错性）同时考虑硬件故障和人为失误。日常运行需要较少维护，体现 Low Maintenance（低维护成本）；出错时能按模块定位原因，体现 Debuggability（可调试性）。</p>
+<h3>Lambda Architecture（Lambda 架构）的三层怎样配合？</h3>
+<p><b>Batch Layer（批处理层）</b>保存不断增长且不可变的 Master Dataset（主数据集），定期从中预先计算 Batch Views（批视图）。<b>Serving Layer（服务层）</b>通常用分布式数据库存储这些视图，支持按需随机读取。</p>
+<p>刚到的访问还没进入批视图，<b>Speed Layer（速度层）</b>就用这部分新数据生成 Real-time Views（实时视图）。查询组合历史结果与新结果；批视图追上后，就可以舍弃实时视图中已覆盖的部分。</p></section></main></html>
